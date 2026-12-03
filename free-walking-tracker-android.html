@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Free Walking Tracker for Android That Keeps Your Walks Private</title>
+<meta name="description" content="Track your walks with GPS on Android for free — distance, route, pace and time, with no account and nothing uploaded. Daily steps via Health Connect, works with the screen off.">
+<link rel="canonical" href="https://zak-ship-it-57.github.io/vigor-site/free-walking-tracker-android.html">
+<meta name="theme-color" content="#4F46E5">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Free Walking Tracker for Android That Keeps Your Walks Private">
+<meta property="og:description" content="Track walks with GPS — distance, route, pace and time — for free, with no account and nothing uploaded. Daily steps via Health Connect, reliable with the screen off.">
+<meta property="og:image" content="https://zak-ship-it-57.github.io/vigor-site/assets/feature.png">
+<meta property="og:url" content="https://zak-ship-it-57.github.io/vigor-site/free-walking-tracker-android.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f4f3f8; --page: #ffffff; --ink: #1c1b22; --muted: #66647a; --accent: #4F46E5;
+    --line: #e3e1ec; --soft: #efeefb; --hero1: #5b55e6; --hero2: #4338CA; }
+  :root:not([data-theme="light"]) { @media (prefers-color-scheme: dark) {
+    --bg: #141318; --page: #1b1a21; --ink: #ecebf2; --muted: #a5a3b5; --accent: #8B85FF;
+    --line: #302e3a; --soft: #232130; --hero1: #4a44c9; --hero2: #2d2a7a; } }
+  :root[data-theme="dark"] { --bg: #141318; --page: #1b1a21; --ink: #ecebf2; --muted: #a5a3b5;
+    --accent: #8B85FF; --line: #302e3a; --soft: #232130; --hero1: #4a44c9; --hero2: #2d2a7a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 18px/1.7 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid var(--line); background: var(--bg); }
+  nav .wrap { max-width: 1080px; display: flex; align-items: center; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px;
+    color: var(--ink); text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  header.top { background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff; padding: 56px 0 44px; }
+  header.top .wrap { max-width: 740px; }
+  .kicker { color: #cfcdf6; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1.15; margin: 10px 0 0; letter-spacing: -0.02em; }
+  header.top p { color: #e7e6ff; font-size: 18px; margin: 16px 0 0; }
+  article { padding: 48px 0 20px; }
+  article h2 { font-size: 26px; font-weight: 800; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  article h3 { font-size: 20px; font-weight: 700; margin: 28px 0 6px; }
+  article p { margin: 0 0 18px; }
+  article ul, article ol { margin: 0 0 20px; padding-left: 24px; }
+  article li { margin-bottom: 10px; }
+  .lead { font-size: 20px; color: var(--ink); }
+  .box { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin: 26px 0; }
+  .box p:last-child { margin-bottom: 0; }
+  .check { list-style: none; padding: 0; }
+  .check li { position: relative; padding-left: 34px; margin-bottom: 14px; }
+  .check li::before { content: "\2713"; position: absolute; left: 0; top: 0; width: 24px; height: 24px;
+    background: var(--accent); color: #fff; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 13px; }
+  .cta { display: block; background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff;
+    border-radius: 18px; padding: 30px; margin: 44px 0; text-align: center; text-decoration: none; }
+  .cta strong { font-size: 22px; font-weight: 800; display: block; }
+  .cta span { color: #e7e6ff; display: block; margin-top: 8px; }
+  .cta .pill { display: inline-block; margin-top: 18px; background: #fff; color: #2d2a7a;
+    font-weight: 700; padding: 11px 24px; border-radius: 999px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 2px 18px; margin-bottom: 10px; background: var(--page); }
+  summary { cursor: pointer; font-weight: 700; padding: 14px 0; }
+  details p { color: var(--muted); margin: 0 0 14px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 32px 0 50px; margin-top: 30px; }
+  footer a { color: var(--muted); margin-right: 16px; text-decoration: none; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.png" alt="Vigor">Vigor</a></div></nav>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Walking</div>
+    <h1>A free walking tracker that keeps your walks on your phone</h1>
+    <p>See the distance, route, pace and time of every walk &mdash; with no account, no ads and nothing uploaded. Just open it and start walking.</p>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <p class="lead">Walking is the easiest exercise there is, and tracking it shouldn&rsquo;t be any harder. You don&rsquo;t need a subscription, a social feed or an account to see how far you went and where. A good walking tracker shows your route and distance, keeps your history, and otherwise stays out of the way &mdash; and keeps the map of where you walk to yourself.</p>
+
+    <h2>GPS walks vs. a step counter</h2>
+    <p>Your phone&rsquo;s built-in step counter is fine for a daily total, but it can&rsquo;t tell you <em>where</em> you went or exactly how far. A GPS walking tracker measures the real distance of the route you actually walked, draws it on a map, and gives you pace and time &mdash; so a lunchtime loop or a long weekend walk becomes something you can look back on, not just a number of steps. The best apps give you both: the route from GPS, and your daily steps alongside.</p>
+
+    <h2>What you get on every walk</h2>
+    <p><strong>Vigor</strong> is a free run, walk and bike tracker for Android, and walking is a first-class part of it &mdash; not an afterthought bolted onto a running app:</p>
+    <ul class="check">
+      <li><strong>Distance, time and pace,</strong> tuned for walking speeds rather than guessing you&rsquo;re a slow runner.</li>
+      <li><strong>Your route on a map,</strong> with elevation, saved to your history.</li>
+      <li><strong>A heatmap</strong> of everywhere you&rsquo;ve walked as it builds up over time.</li>
+      <li><strong>Daily steps</strong> shown alongside, if you connect Android&rsquo;s Health Connect.</li>
+      <li><strong>Export any walk</strong> as a GPX, TCX or CSV file to keep or use elsewhere.</li>
+    </ul>
+
+    <h2>Private by default, and free</h2>
+    <p>Where you walk says a lot about you &mdash; your home, your routine, the quiet streets you take alone. Vigor keeps that to itself:</p>
+    <ul class="check">
+      <li><strong>No account to create</strong> and no sign-up. Install it and start.</li>
+      <li><strong>Your walks stay on your phone.</strong> Nothing is uploaded to a company&rsquo;s servers; there&rsquo;s no feed and no profile.</li>
+      <li><strong>No ads and no tracking.</strong> Nothing in the background profiling you.</li>
+      <li><strong>Free while Vigor is new</strong> &mdash; tracking, maps and history cost nothing.</li>
+    </ul>
+
+    <h2>It keeps recording with the screen off</h2>
+    <p>You shouldn&rsquo;t have to keep your phone awake in your hand the whole walk. Vigor records from a background service, so it keeps logging with the screen off and the phone in your pocket or bag. On phones with aggressive battery saving it even warns you if a setting might interrupt the recording, so you don&rsquo;t come home to a walk with gaps in it.</p>
+
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.atlaslittleapps.vigor">
+      <strong>Track your next walk, free</strong>
+      <span>Vigor records your walks with no account and keeps them on your phone.</span>
+      <span class="pill">Get it on Google Play &rarr;</span>
+    </a>
+
+    <h2>Thinking about running too?</h2>
+    <p>Lots of people start with walks and get curious about running. If that&rsquo;s you, Vigor has a free nine-week <a href="free-5k-training-plan.html">First 5K plan</a> that eases you in with run/walk intervals &mdash; the same app, whenever you&rsquo;re ready. No pressure; your walks are worthwhile on their own.</p>
+
+    <h2>Frequently asked</h2>
+    <details open>
+      <summary>Is it really free, and do I need an account?</summary>
+      <p>Yes, it&rsquo;s free, and there&rsquo;s no account. Walking is one of Vigor&rsquo;s free activity types, and while the app is new every feature is unlocked for everyone. You don&rsquo;t sign up for anything &mdash; you open the app and press start.</p>
+    </details>
+    <details>
+      <summary>Does it count my steps, or use GPS?</summary>
+      <p>Both, if you want. Vigor measures your walk&rsquo;s distance and route with GPS, and can also show your daily steps if you connect Android&rsquo;s Health Connect. GPS gives you the route and accurate distance; steps give you the day&rsquo;s total.</p>
+    </details>
+    <details>
+      <summary>Will it keep tracking with the screen off?</summary>
+      <p>Yes. Vigor records from a background service, so it keeps logging with the screen off and the phone pocketed. If your phone&rsquo;s battery saving could interrupt it, Vigor flags the setting to fix.</p>
+    </details>
+    <details>
+      <summary>Can I see where I&rsquo;ve walked over time?</summary>
+      <p>Yes. Every walk is saved with its route and stats, and a heatmap builds up showing everywhere you&rsquo;ve been. It all stays on your phone unless you export it.</p>
+    </details>
+    <details>
+      <summary>Does it track treadmill or indoor walks?</summary>
+      <p>Indoors there&rsquo;s no GPS route, so distance from GPS won&rsquo;t be accurate. For outdoor walks it&rsquo;s spot on. If you connect Health Connect, your step total still reflects indoor walking even without a route.</p>
+    </details>
+
+    <p style="margin-top:36px;"><a class="back" href="index.html">&larr; Back to Vigor</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap" style="max-width:1080px;">
+    <a href="index.html">Home</a>
+    <a href="free-5k-training-plan.html">5K plan</a>
+    <a href="interval-running-workouts-android.html">Intervals</a>
+    <a href="heart-rate-strap-android-running-app.html">Heart-rate strap</a>
+    <a href="export-running-data-gpx-fit.html">Export data</a>
+    <a href="free-private-run-tracker.html">Private tracking</a>
+    <a href="samsung-gps-run-tracking-fix.html">GPS fix guide</a>
+    <a href="https://zak-ship-it-57.github.io/vigor-privacy/">Privacy</a>
+    <a href="https://zak-ship-it-57.github.io/vigor-privacy/terms.html">Terms</a>
+    <a href="mailto:atlaslittleapps@outlook.com">Contact</a>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A Free Walking Tracker for Android That Keeps Your Walks Private",
+  "description": "Track your walks with GPS on Android for free — distance, route, pace and time, with no account and nothing uploaded. Daily steps via Health Connect, works with the screen off.",
+  "image": "https://zak-ship-it-57.github.io/vigor-site/assets/feature.png",
+  "author": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "publisher": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "datePublished": "2026-12-03",
+  "mainEntityOfPage": "https://zak-ship-it-57.github.io/vigor-site/free-walking-tracker-android.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is it really free, and do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is free and there is no account. Walking is one of Vigor's free activity types, and while the app is new every feature is unlocked for everyone. You open the app and press start." } },
+    { "@type": "Question", "name": "Does it count my steps, or use GPS?", "acceptedAnswer": { "@type": "Answer", "text": "Both, if you want. Vigor measures your walk's distance and route with GPS, and can also show your daily steps if you connect Android's Health Connect. GPS gives the route and accurate distance; steps give the day's total." } },
+    { "@type": "Question", "name": "Will it keep tracking with the screen off?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vigor records from a background service, so it keeps logging with the screen off and the phone pocketed. If your phone's battery saving could interrupt it, Vigor flags the setting to fix." } },
+    { "@type": "Question", "name": "Can I see where I have walked over time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every walk is saved with its route and stats, and a heatmap builds up showing everywhere you have been. It stays on your phone unless you export it." } },
+    { "@type": "Question", "name": "Does it track treadmill or indoor walks?", "acceptedAnswer": { "@type": "Answer", "text": "Indoors there is no GPS route, so GPS distance will not be accurate. For outdoor walks it is accurate. If you connect Health Connect, your step total still reflects indoor walking even without a route." } }
+  ]
+}
+</script>
+</body>
+</html>
