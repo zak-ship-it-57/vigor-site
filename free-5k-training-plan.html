@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Free 5K Training Plan App for Android — No Account, No Subscription</title>
+<meta name="description" content="Run your first 5K with a free 9-week plan on Android. Vigor talks you through every run/walk interval out loud, works with the screen off, needs no account and costs nothing.">
+<link rel="canonical" href="https://zak-ship-it-57.github.io/vigor-site/free-5k-training-plan.html">
+<meta name="theme-color" content="#4F46E5">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Free 5K Training Plan App for Android — No Account, No Subscription">
+<meta property="og:description" content="A free 9-week plan that takes you from the sofa to running 5K. Vigor speaks each run/walk interval so you never look at your phone, and keeps your runs private.">
+<meta property="og:image" content="https://zak-ship-it-57.github.io/vigor-site/assets/feature.png">
+<meta property="og:url" content="https://zak-ship-it-57.github.io/vigor-site/free-5k-training-plan.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f4f3f8; --page: #ffffff; --ink: #1c1b22; --muted: #66647a; --accent: #4F46E5;
+    --line: #e3e1ec; --soft: #efeefb; --hero1: #5b55e6; --hero2: #4338CA; }
+  :root:not([data-theme="light"]) { @media (prefers-color-scheme: dark) {
+    --bg: #141318; --page: #1b1a21; --ink: #ecebf2; --muted: #a5a3b5; --accent: #8B85FF;
+    --line: #302e3a; --soft: #232130; --hero1: #4a44c9; --hero2: #2d2a7a; } }
+  :root[data-theme="dark"] { --bg: #141318; --page: #1b1a21; --ink: #ecebf2; --muted: #a5a3b5;
+    --accent: #8B85FF; --line: #302e3a; --soft: #232130; --hero1: #4a44c9; --hero2: #2d2a7a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 18px/1.7 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid var(--line); background: var(--bg); }
+  nav .wrap { max-width: 1080px; display: flex; align-items: center; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px;
+    color: var(--ink); text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  header.top { background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff; padding: 56px 0 44px; }
+  header.top .wrap { max-width: 740px; }
+  .kicker { color: #cfcdf6; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1.15; margin: 10px 0 0; letter-spacing: -0.02em; }
+  header.top p { color: #e7e6ff; font-size: 18px; margin: 16px 0 0; }
+  article { padding: 48px 0 20px; }
+  article h2 { font-size: 26px; font-weight: 800; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  article h3 { font-size: 20px; font-weight: 700; margin: 28px 0 6px; }
+  article p { margin: 0 0 18px; }
+  article ul, article ol { margin: 0 0 20px; padding-left: 24px; }
+  article li { margin-bottom: 10px; }
+  .lead { font-size: 20px; color: var(--ink); }
+  .box { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin: 26px 0; }
+  .box p:last-child { margin-bottom: 0; }
+  .check { list-style: none; padding: 0; }
+  .check li { position: relative; padding-left: 34px; margin-bottom: 14px; }
+  .check li::before { content: "\2713"; position: absolute; left: 0; top: 0; width: 24px; height: 24px;
+    background: var(--accent); color: #fff; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 13px; }
+  table.plan { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 16px; }
+  table.plan th, table.plan td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  table.plan th { font-weight: 700; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  table.plan td:first-child { font-weight: 700; white-space: nowrap; }
+  .cta { display: block; background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff;
+    border-radius: 18px; padding: 30px; margin: 44px 0; text-align: center; text-decoration: none; }
+  .cta strong { font-size: 22px; font-weight: 800; display: block; }
+  .cta span { color: #e7e6ff; display: block; margin-top: 8px; }
+  .cta .pill { display: inline-block; margin-top: 18px; background: #fff; color: #2d2a7a;
+    font-weight: 700; padding: 11px 24px; border-radius: 999px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 2px 18px; margin-bottom: 10px; background: var(--page); }
+  summary { cursor: pointer; font-weight: 700; padding: 14px 0; }
+  details p { color: var(--muted); margin: 0 0 14px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 32px 0 50px; margin-top: 30px; }
+  footer a { color: var(--muted); margin-right: 16px; text-decoration: none; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.png" alt="Vigor">Vigor</a></div></nav>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">First 5K</div>
+    <h1>A free 5K training plan that talks you through every run</h1>
+    <p>Nine weeks from the sofa to running 5K without stopping &mdash; on an Android app that tells you when to run and when to walk out loud, so you never have to look at your phone.</p>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <p class="lead">The hardest part of starting to run isn&rsquo;t fitness &mdash; it&rsquo;s pacing. Go out too fast and the first week feels awful; stare at a stopwatch the whole time and you never settle into it. A good beginner plan takes those decisions off your plate: short runs mixed with walking breaks, building up a little each week, until 5K stops feeling impossible. Here&rsquo;s how that works, and how to follow one for free without handing over an account.</p>
+
+    <h2>What a good &ldquo;first 5K&rdquo; plan looks like</h2>
+    <p>Almost every successful beginner plan &mdash; the couch-to-5K idea &mdash; shares the same shape:</p>
+    <ul class="check">
+      <li><strong>Three short sessions a week,</strong> with a rest day in between so your legs recover.</li>
+      <li><strong>Run/walk intervals.</strong> You alternate a minute or two of easy running with a walking break, instead of trying to run the whole way from day one.</li>
+      <li><strong>A gentle build.</strong> The running blocks get longer and the walking breaks get shorter week by week.</li>
+      <li><strong>About nine weeks</strong> from your first wobbly minute of jogging to running 30 minutes &mdash; roughly 5K &mdash; without stopping.</li>
+    </ul>
+    <p>The plan only works if you can actually follow it on the road, though. That&rsquo;s where most free options fall down: they give you a PDF or a web page, and you&rsquo;re left squinting at your phone mid-run trying to work out whether you&rsquo;re on interval four or five.</p>
+
+    <h2>The plan, week by week</h2>
+    <p>Vigor&rsquo;s <strong>First 5K</strong> plan is nine weeks, three sessions a week. It starts tiny on purpose and ends with a steady half-hour run:</p>
+    <table class="plan">
+      <thead><tr><th>Week</th><th>A typical session</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>8 rounds of 1 min run / 1&frac12; min walk</td></tr>
+        <tr><td>2</td><td>6 rounds of 1&frac12; min run / 2 min walk</td></tr>
+        <tr><td>3</td><td>Run 1&frac12; and 3 min blocks with walks between</td></tr>
+        <tr><td>4</td><td>Longer runs &mdash; up to 5 min &mdash; with short walks</td></tr>
+        <tr><td>5</td><td>Build to a single 20 min run</td></tr>
+        <tr><td>6</td><td>Up to a 25 min run</td></tr>
+        <tr><td>7&ndash;8</td><td>25&ndash;28 min runs, no walking breaks</td></tr>
+        <tr><td>9</td><td>30 min &mdash; your 5K</td></tr>
+      </tbody>
+    </table>
+    <p>Each session starts with a brisk-walk warm-up and ends with a cool-down, so you&rsquo;re never going from standing still to a hard effort.</p>
+
+    <h2>Why run/walk intervals work</h2>
+    <p>Walking breaks aren&rsquo;t cheating &mdash; they&rsquo;re the whole method. Keeping the running easy and short at first lets your heart, lungs and legs adapt without the aches and burnout that make people quit in week one. As the weeks pass, the walk breaks shrink until you don&rsquo;t need them. Most people who stick with a plan like this and run three times a week genuinely can run a continuous 5K by the end &mdash; even if they&rsquo;ve never run before.</p>
+
+    <h2>What makes a plan easy to actually stick to</h2>
+    <p>A plan you follow beats a &ldquo;better&rdquo; plan you abandon. The difference usually comes down to how little effort the app asks of you mid-run:</p>
+    <ul class="check">
+      <li><strong>It should tell you when to switch.</strong> Vigor speaks each change out loud &mdash; &ldquo;run,&rdquo; &ldquo;walk&rdquo; &mdash; and gives your phone a quick buzz, so you keep your eyes up and just react.</li>
+      <li><strong>It should keep working with the screen off.</strong> Vigor&rsquo;s cues come from the same background service that records your GPS, so they fire even with the phone in your pocket and the screen dark.</li>
+      <li><strong>It should record the run too.</strong> You&rsquo;re not just following a timer &mdash; Vigor logs your route, distance and pace at the same time, so you can see yourself getting faster.</li>
+      <li><strong>It shouldn&rsquo;t nag you.</strong> No account, no sign-up, no &ldquo;upgrade to see your plan&rdquo; wall.</li>
+    </ul>
+
+    <div class="box">
+      <p><strong>Tip for week one:</strong> go slower than feels natural. The run intervals are meant to be easy &mdash; a pace you could hold a short conversation at. If you&rsquo;re gasping by the second interval, you&rsquo;re running the &ldquo;run&rdquo; parts too hard, not the plan being too tough.</p>
+    </div>
+
+    <h2>How Vigor&rsquo;s First 5K works</h2>
+    <p><strong>Vigor</strong> is a free run, walk and bike tracker for Android with the First 5K plan built in:</p>
+    <ul class="check">
+      <li><strong>Pick the plan once</strong> and it lays the sessions out on a calendar, counting down to your 5K.</li>
+      <li><strong>Press start and run.</strong> Vigor coaches you through the warm-up, every run/walk interval and the cool-down by voice and vibration.</li>
+      <li><strong>Every session is a real tracked run</strong> &mdash; route on a map, distance, pace and splits, saved to your history.</li>
+      <li><strong>Free, no account, nothing uploaded.</strong> Your runs stay on your phone; there&rsquo;s no profile to create and nothing to pay for.</li>
+      <li><strong>Reliable GPS even with the screen off,</strong> with a warning if Android battery saving might interrupt a recording.</li>
+    </ul>
+
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.atlaslittleapps.vigor">
+      <strong>Start your first 5K this week</strong>
+      <span>The First 5K plan is free in Vigor &mdash; no account, no subscription.</span>
+      <span class="pill">Get it on Google Play &rarr;</span>
+    </a>
+
+    <h2>After your 5K</h2>
+    <p>Finishing the nine weeks is a real milestone &mdash; and a good place to pick a next goal. Vigor carries straight on with a <strong>5K to 10K</strong> plan that doubles your distance over eight weeks, then <strong>first and stronger half-marathon</strong> and <strong>marathon</strong> plans when you&rsquo;re ready. Same idea throughout: session by session, coached on the road, counting down to a race day on your calendar.</p>
+
+    <h2>Frequently asked</h2>
+    <details open>
+      <summary>Is the 5K plan really free?</summary>
+      <p>Yes. Vigor is free to download and use, and while the app is new every feature &mdash; the First 5K plan, the other training plans, maps and history &mdash; is unlocked for everyone. There&rsquo;s no account and no subscription to follow a plan.</p>
+    </details>
+    <details>
+      <summary>Do I need to be able to run already?</summary>
+      <p>No &mdash; that&rsquo;s the point. Week one is mostly walking with one-minute jogs. As long as you can walk briskly for about half an hour, you can start. If you&rsquo;re coming back from an injury or a long break, check with a doctor first and don&rsquo;t be afraid to repeat a week.</p>
+    </details>
+    <details>
+      <summary>Does it work with the screen off and with music playing?</summary>
+      <p>Yes. The spoken &ldquo;run&rdquo; and &ldquo;walk&rdquo; cues come from the same background service that records your GPS, so they fire with the screen off and the phone in your pocket. They play over your music or podcast rather than stopping it.</p>
+    </details>
+    <details>
+      <summary>What if I miss a session or a whole week?</summary>
+      <p>Just pick up where you left off &mdash; the plan waits for you. If a week felt hard, repeat it before moving on. The weeks matter more than the dates; nobody&rsquo;s timing your calendar.</p>
+    </details>
+    <details>
+      <summary>Can I do the plan walking, or on a treadmill?</summary>
+      <p>You can follow the run/walk structure at whatever intensity suits you &mdash; a brisk walk where it says run is fine while you build up. The voice and vibration cues work indoors too; only the GPS map needs an open sky, so on a treadmill you&rsquo;ll still get the coaching and timing, just without a route.</p>
+    </details>
+
+    <p style="margin-top:36px;"><a class="back" href="index.html">&larr; Back to Vigor</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap" style="max-width:1080px;">
+    <a href="index.html">Home</a>
+    <a href="free-private-run-tracker.html">Private tracking</a>
+    <a href="samsung-gps-run-tracking-fix.html">GPS fix guide</a>
+    <a href="https://zak-ship-it-57.github.io/vigor-privacy/">Privacy</a>
+    <a href="https://zak-ship-it-57.github.io/vigor-privacy/terms.html">Terms</a>
+    <a href="mailto:atlaslittleapps@outlook.com">Contact</a>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A Free 5K Training Plan App for Android — No Account, No Subscription",
+  "description": "Run your first 5K with a free 9-week plan on Android. Vigor speaks each run/walk interval out loud, works with the screen off, needs no account and costs nothing.",
+  "image": "https://zak-ship-it-57.github.io/vigor-site/assets/feature.png",
+  "author": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "publisher": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "datePublished": "2026-12-03",
+  "mainEntityOfPage": "https://zak-ship-it-57.github.io/vigor-site/free-5k-training-plan.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is the 5K plan really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vigor is free to download and use, and while the app is new every feature including the First 5K plan, the other training plans, maps and history is unlocked for everyone. There is no account and no subscription to follow a plan." } },
+    { "@type": "Question", "name": "Do I need to be able to run already?", "acceptedAnswer": { "@type": "Answer", "text": "No. Week one is mostly walking with one-minute jogs. As long as you can walk briskly for about half an hour you can start. If you are coming back from an injury or a long break, check with a doctor first and feel free to repeat a week." } },
+    { "@type": "Question", "name": "Does it work with the screen off and with music playing?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The spoken run and walk cues come from the same background service that records your GPS, so they fire with the screen off and the phone in your pocket, and they play over your music rather than stopping it." } },
+    { "@type": "Question", "name": "What if I miss a session or a whole week?", "acceptedAnswer": { "@type": "Answer", "text": "Pick up where you left off; the plan waits for you. If a week felt hard, repeat it before moving on. The weeks matter more than the dates." } },
+    { "@type": "Question", "name": "Can I do the plan walking, or on a treadmill?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can follow the run/walk structure at whatever intensity suits you, and the voice and vibration cues work indoors too. On a treadmill you still get the coaching and timing, just without a GPS route." } }
+  ]
+}
+</script>
+</body>
+</html>
