@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Your Runs as GPX on Android — and Import From Anywhere</title>
+<meta name="description" content="How to export your running data as GPX, TCX or CSV on Android, and import your history from Strava and other apps via GPX, TCX or FIT. Own your runs, no lock-in, free.">
+<link rel="canonical" href="https://zak-ship-it-57.github.io/vigor-site/export-running-data-gpx-fit.html">
+<meta name="theme-color" content="#4F46E5">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Export Your Runs as GPX on Android — and Import From Anywhere">
+<meta property="og:description" content="Your runs are your data. Export them as GPX, TCX or CSV, import your history from other apps via GPX, TCX or FIT, and never get locked in. Free, no account.">
+<meta property="og:image" content="https://zak-ship-it-57.github.io/vigor-site/assets/feature.png">
+<meta property="og:url" content="https://zak-ship-it-57.github.io/vigor-site/export-running-data-gpx-fit.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f4f3f8; --page: #ffffff; --ink: #1c1b22; --muted: #66647a; --accent: #4F46E5;
+    --line: #e3e1ec; --soft: #efeefb; --hero1: #5b55e6; --hero2: #4338CA; }
+  :root:not([data-theme="light"]) { @media (prefers-color-scheme: dark) {
+    --bg: #141318; --page: #1b1a21; --ink: #ecebf2; --muted: #a5a3b5; --accent: #8B85FF;
+    --line: #302e3a; --soft: #232130; --hero1: #4a44c9; --hero2: #2d2a7a; } }
+  :root[data-theme="dark"] { --bg: #141318; --page: #1b1a21; --ink: #ecebf2; --muted: #a5a3b5;
+    --accent: #8B85FF; --line: #302e3a; --soft: #232130; --hero1: #4a44c9; --hero2: #2d2a7a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 18px/1.7 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid var(--line); background: var(--bg); }
+  nav .wrap { max-width: 1080px; display: flex; align-items: center; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px;
+    color: var(--ink); text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  header.top { background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff; padding: 56px 0 44px; }
+  header.top .wrap { max-width: 740px; }
+  .kicker { color: #cfcdf6; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1.15; margin: 10px 0 0; letter-spacing: -0.02em; }
+  header.top p { color: #e7e6ff; font-size: 18px; margin: 16px 0 0; }
+  article { padding: 48px 0 20px; }
+  article h2 { font-size: 26px; font-weight: 800; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  article h3 { font-size: 20px; font-weight: 700; margin: 28px 0 6px; }
+  article p { margin: 0 0 18px; }
+  article ul, article ol { margin: 0 0 20px; padding-left: 24px; }
+  article li { margin-bottom: 10px; }
+  .lead { font-size: 20px; color: var(--ink); }
+  .box { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin: 26px 0; }
+  .box p:last-child { margin-bottom: 0; }
+  .check { list-style: none; padding: 0; }
+  .check li { position: relative; padding-left: 34px; margin-bottom: 14px; }
+  .check li::before { content: "\2713"; position: absolute; left: 0; top: 0; width: 24px; height: 24px;
+    background: var(--accent); color: #fff; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 13px; }
+  ol.steps { list-style: none; counter-reset: step; padding: 0; }
+  ol.steps li { position: relative; padding-left: 46px; margin-bottom: 18px; }
+  ol.steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: -2px;
+    width: 30px; height: 30px; background: var(--accent); color: #fff; border-radius: 50%; display: grid;
+    place-items: center; font-weight: 800; font-size: 15px; }
+  table.plan { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 16px; }
+  table.plan th, table.plan td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.plan th { font-weight: 700; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  table.plan td:first-child { font-weight: 700; white-space: nowrap; }
+  .cta { display: block; background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff;
+    border-radius: 18px; padding: 30px; margin: 44px 0; text-align: center; text-decoration: none; }
+  .cta strong { font-size: 22px; font-weight: 800; display: block; }
+  .cta span { color: #e7e6ff; display: block; margin-top: 8px; }
+  .cta .pill { display: inline-block; margin-top: 18px; background: #fff; color: #2d2a7a;
+    font-weight: 700; padding: 11px 24px; border-radius: 999px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 2px 18px; margin-bottom: 10px; background: var(--page); }
+  summary { cursor: pointer; font-weight: 700; padding: 14px 0; }
+  details p { color: var(--muted); margin: 0 0 14px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 32px 0 50px; margin-top: 30px; }
+  footer a { color: var(--muted); margin-right: 16px; text-decoration: none; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.png" alt="Vigor">Vigor</a></div></nav>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Own your data</div>
+    <h1>Export your runs as GPX &mdash; and import your history from anywhere</h1>
+    <p>Your runs are yours. Here&rsquo;s how to get them out of a running app as standard files, and how to bring years of history in from another app, on Android &mdash; for free.</p>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <p class="lead">A running app that won&rsquo;t let you take your data out isn&rsquo;t storing your runs &mdash; it&rsquo;s holding them. Standard files fix that: they let you back your history up, move between apps, analyse a race in another tool, or just keep a copy that outlives whichever app is fashionable this year. If you&rsquo;re leaving a cloud service or just want a safety net, this is how it works.</p>
+
+    <h2>The formats, in plain terms</h2>
+    <table class="plan">
+      <thead><tr><th>Format</th><th>What it&rsquo;s for</th></tr></thead>
+      <tbody>
+        <tr><td>GPX</td><td>The universal one. A route with timestamps (and heart rate), read by almost every map and training tool.</td></tr>
+        <tr><td>TCX</td><td>Garmin&rsquo;s training format &mdash; route plus training detail like heart rate. Widely accepted by other apps.</td></tr>
+        <tr><td>FIT</td><td>Garmin&rsquo;s compact binary format that watches record. Common as an <em>import</em> from devices and Strava bulk exports.</td></tr>
+        <tr><td>CSV</td><td>A spreadsheet row per activity (distance, time, pace, elevation&hellip;) for your own logs and charts.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Why exporting matters</h2>
+    <ul class="check">
+      <li><strong>No lock-in.</strong> Your history isn&rsquo;t trapped in one company&rsquo;s servers or subscription.</li>
+      <li><strong>A real backup.</strong> Files you keep survive an app shutting down, a lost phone or a cancelled account.</li>
+      <li><strong>Freedom to switch.</strong> Try another app without abandoning years of runs.</li>
+      <li><strong>Analyse anywhere.</strong> Drop a GPX into a map tool, or a CSV into a spreadsheet, and slice it however you like.</li>
+    </ul>
+
+    <h2>How Vigor exports your runs</h2>
+    <p><strong>Vigor</strong> is a free run, walk and bike tracker for Android that treats your data as yours:</p>
+    <ul class="check">
+      <li><strong>Export a run as GPX or TCX</strong> &mdash; the route, elevation and, if you recorded it, heart rate travel with the file, ready to open in other apps.</li>
+      <li><strong>Export to CSV</strong> for a spreadsheet: one row per activity with distance, moving and elapsed time, pace, elevation gain, effort, tags and notes.</li>
+      <li><strong>Share it anywhere</strong> through Android&rsquo;s normal share sheet &mdash; save to Files, send to Drive, email it to yourself.</li>
+      <li><strong>Nothing is locked in</strong> and nothing is uploaded in the background; the export happens on your phone, when you ask.</li>
+    </ul>
+
+    <h2>How to bring your history in</h2>
+    <p>Switching to Vigor doesn&rsquo;t mean starting from zero. It imports the three file types other apps and watches produce:</p>
+    <ol class="steps">
+      <li><strong>Export from your old app.</strong> Most let you download your activities as GPX, TCX or FIT &mdash; or request a full account export, which usually arrives as a zip of files.</li>
+      <li><strong>Open the import screen in Vigor</strong> and pick the files, or the whole zip. Vigor reads GPX, TCX and FIT, and unpacks a zip for you.</li>
+      <li><strong>Your runs come in with their routes,</strong> heart rate and names. Indoor or treadmill sessions with no route come in from their totals, so they&rsquo;re not lost either.</li>
+    </ol>
+    <div class="box">
+      <p><strong>Leaving Strava?</strong> Use its &ldquo;Download or Delete Your Account &rarr; Request your archive&rdquo; option to get a zip of your activities, then import that zip straight into Vigor. Your runs stay on your phone from then on.</p>
+    </div>
+
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.atlaslittleapps.vigor">
+      <strong>Keep your runs where you can take them with you</strong>
+      <span>Vigor exports GPX, TCX and CSV and imports GPX, TCX, FIT and zips &mdash; free, no account.</span>
+      <span class="pill">Get it on Google Play &rarr;</span>
+    </a>
+
+    <h2>Frequently asked</h2>
+    <details open>
+      <summary>Does the export include heart rate?</summary>
+      <p>Yes, when the run has it. Vigor writes heart rate into GPX (using Garmin&rsquo;s standard TrackPointExtension) and TCX, so your effort data travels with the route into other apps. The CSV is a per-activity summary rather than second-by-second data.</p>
+    </details>
+    <details>
+      <summary>Can I import my whole Strava (or other app) history?</summary>
+      <p>Yes. Request your archive from the other app &mdash; it&rsquo;s usually a zip of GPX, TCX or FIT files &mdash; and import the zip into Vigor. It reads all three formats and brings in routes, heart rate and activity names.</p>
+    </details>
+    <details>
+      <summary>What&rsquo;s the difference between GPX, TCX and FIT?</summary>
+      <p>GPX is the universal route format almost everything reads. TCX is Garmin&rsquo;s training XML with more workout detail. FIT is Garmin&rsquo;s compact binary format that watches record. For moving a run between apps, GPX is the safe default; Vigor imports FIT too, for files straight off a device.</p>
+    </details>
+    <details>
+      <summary>Where do exported files go?</summary>
+      <p>Wherever you choose. Exporting opens Android&rsquo;s share sheet, so you can save the file to your phone&rsquo;s storage, drop it in a cloud drive, or send it to yourself. It&rsquo;s a normal file you own.</p>
+    </details>
+    <details>
+      <summary>Does any of this cost money?</summary>
+      <p>No. Import and export are part of Vigor, and while the app is new every feature is unlocked for everyone. There&rsquo;s no account and no subscription to get your own data in or out.</p>
+    </details>
+
+    <p style="margin-top:36px;"><a class="back" href="index.html">&larr; Back to Vigor</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap" style="max-width:1080px;">
+    <a href="index.html">Home</a>
+    <a href="free-5k-training-plan.html">5K plan</a>
+    <a href="heart-rate-strap-android-running-app.html">Heart-rate strap</a>
+    <a href="free-private-run-tracker.html">Private tracking</a>
+    <a href="samsung-gps-run-tracking-fix.html">GPS fix guide</a>
+    <a href="https://zak-ship-it-57.github.io/vigor-privacy/">Privacy</a>
+    <a href="https://zak-ship-it-57.github.io/vigor-privacy/terms.html">Terms</a>
+    <a href="mailto:atlaslittleapps@outlook.com">Contact</a>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Export Your Runs as GPX on Android — and Import From Anywhere",
+  "description": "How to export your running data as GPX, TCX or CSV on Android, and import your history from Strava and other apps via GPX, TCX or FIT. Own your runs, no lock-in, free.",
+  "image": "https://zak-ship-it-57.github.io/vigor-site/assets/feature.png",
+  "author": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "publisher": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "datePublished": "2026-12-03",
+  "mainEntityOfPage": "https://zak-ship-it-57.github.io/vigor-site/export-running-data-gpx-fit.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does the export include heart rate?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, when the run has it. Vigor writes heart rate into GPX (using Garmin's standard TrackPointExtension) and TCX, so your effort data travels with the route into other apps. The CSV is a per-activity summary rather than second-by-second data." } },
+    { "@type": "Question", "name": "Can I import my whole Strava or other app history?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Request your archive from the other app, which is usually a zip of GPX, TCX or FIT files, and import the zip into Vigor. It reads all three formats and brings in routes, heart rate and activity names." } },
+    { "@type": "Question", "name": "What is the difference between GPX, TCX and FIT?", "acceptedAnswer": { "@type": "Answer", "text": "GPX is the universal route format almost everything reads. TCX is Garmin's training XML with more workout detail. FIT is Garmin's compact binary format that watches record. For moving a run between apps GPX is the safe default; Vigor imports FIT too for files straight off a device." } },
+    { "@type": "Question", "name": "Where do exported files go?", "acceptedAnswer": { "@type": "Answer", "text": "Wherever you choose. Exporting opens Android's share sheet, so you can save the file to your phone's storage, drop it in a cloud drive, or send it to yourself. It is a normal file you own." } },
+    { "@type": "Question", "name": "Does import or export cost money?", "acceptedAnswer": { "@type": "Answer", "text": "No. Import and export are part of Vigor, and while the app is new every feature is unlocked for everyone. There is no account and no subscription to get your own data in or out." } }
+  ]
+}
+</script>
+</body>
+</html>
