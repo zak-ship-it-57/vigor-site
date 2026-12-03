@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Free Interval Running App for Android That Counts Your Reps</title>
+<meta name="description" content="Run intervals and speed workouts on Android for free. Pick a preset or build your own, and get spoken cues on every rep plus pace targets that tell you to speed up or slow down. No subscription.">
+<link rel="canonical" href="https://zak-ship-it-57.github.io/vigor-site/interval-running-workouts-android.html">
+<meta name="theme-color" content="#4F46E5">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Free Interval Running App for Android That Counts Your Reps">
+<meta property="og:description" content="Pick a preset or build your own intervals, and let Vigor coach every rep by voice while it tracks your run. Pace targets included. Free, no account.">
+<meta property="og:image" content="https://zak-ship-it-57.github.io/vigor-site/assets/feature.png">
+<meta property="og:url" content="https://zak-ship-it-57.github.io/vigor-site/interval-running-workouts-android.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f4f3f8; --page: #ffffff; --ink: #1c1b22; --muted: #66647a; --accent: #4F46E5;
+    --line: #e3e1ec; --soft: #efeefb; --hero1: #5b55e6; --hero2: #4338CA; }
+  :root:not([data-theme="light"]) { @media (prefers-color-scheme: dark) {
+    --bg: #141318; --page: #1b1a21; --ink: #ecebf2; --muted: #a5a3b5; --accent: #8B85FF;
+    --line: #302e3a; --soft: #232130; --hero1: #4a44c9; --hero2: #2d2a7a; } }
+  :root[data-theme="dark"] { --bg: #141318; --page: #1b1a21; --ink: #ecebf2; --muted: #a5a3b5;
+    --accent: #8B85FF; --line: #302e3a; --soft: #232130; --hero1: #4a44c9; --hero2: #2d2a7a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 18px/1.7 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid var(--line); background: var(--bg); }
+  nav .wrap { max-width: 1080px; display: flex; align-items: center; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px;
+    color: var(--ink); text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  header.top { background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff; padding: 56px 0 44px; }
+  header.top .wrap { max-width: 740px; }
+  .kicker { color: #cfcdf6; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1.15; margin: 10px 0 0; letter-spacing: -0.02em; }
+  header.top p { color: #e7e6ff; font-size: 18px; margin: 16px 0 0; }
+  article { padding: 48px 0 20px; }
+  article h2 { font-size: 26px; font-weight: 800; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  article h3 { font-size: 20px; font-weight: 700; margin: 28px 0 6px; }
+  article p { margin: 0 0 18px; }
+  article ul, article ol { margin: 0 0 20px; padding-left: 24px; }
+  article li { margin-bottom: 10px; }
+  .lead { font-size: 20px; color: var(--ink); }
+  .box { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin: 26px 0; }
+  .box p:last-child { margin-bottom: 0; }
+  .check { list-style: none; padding: 0; }
+  .check li { position: relative; padding-left: 34px; margin-bottom: 14px; }
+  .check li::before { content: "\2713"; position: absolute; left: 0; top: 0; width: 24px; height: 24px;
+    background: var(--accent); color: #fff; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 13px; }
+  table.plan { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 16px; }
+  table.plan th, table.plan td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.plan th { font-weight: 700; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  table.plan td:first-child { font-weight: 700; white-space: nowrap; }
+  .cta { display: block; background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff;
+    border-radius: 18px; padding: 30px; margin: 44px 0; text-align: center; text-decoration: none; }
+  .cta strong { font-size: 22px; font-weight: 800; display: block; }
+  .cta span { color: #e7e6ff; display: block; margin-top: 8px; }
+  .cta .pill { display: inline-block; margin-top: 18px; background: #fff; color: #2d2a7a;
+    font-weight: 700; padding: 11px 24px; border-radius: 999px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 2px 18px; margin-bottom: 10px; background: var(--page); }
+  summary { cursor: pointer; font-weight: 700; padding: 14px 0; }
+  details p { color: var(--muted); margin: 0 0 14px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 32px 0 50px; margin-top: 30px; }
+  footer a { color: var(--muted); margin-right: 16px; text-decoration: none; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.png" alt="Vigor">Vigor</a></div></nav>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Speed work</div>
+    <h1>A free interval running app that counts your reps for you</h1>
+    <p>Intervals are the fastest way to get faster &mdash; if you&rsquo;re not stuck watching a stopwatch. Vigor runs the session for you, out loud, and tracks the whole thing. No subscription.</p>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <p class="lead">Steady runs build your base, but intervals are what make you quicker: short, hard efforts with recovery between them, so you spend real time at a pace you couldn&rsquo;t hold for a whole run. The problem is doing them solo &mdash; counting reps, watching the clock, remembering whether you&rsquo;re on number four or five. A good interval app takes all of that off your hands so you can just run hard and recover.</p>
+
+    <h2>Why intervals work</h2>
+    <p>Pushing hard for 30 seconds to a few minutes, then easing off, lets you accumulate far more time at high effort than a single hard run ever could. That trains your speed, your running economy and your ability to clear fatigue. The structure is the point: the recovery is what lets the hard parts stay hard. You just need something to keep track of it while you focus on running.</p>
+
+    <h2>Sessions you can run out of the box</h2>
+    <p><strong>Vigor</strong> &mdash; a free run, walk and bike tracker for Android &mdash; comes with ready-made interval sessions, each with a warm-up and cool-down built in:</p>
+    <table class="plan">
+      <thead><tr><th>Session</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Run / walk</td><td>8 × 1 min run, 90 s walk &mdash; gentle intervals for beginners</td></tr>
+        <tr><td>30 / 30 sprints</td><td>10 × 30 s hard, 30 s easy &mdash; classic short speed</td></tr>
+        <tr><td>4 × 400 m</td><td>Track-style distance reps with 90 s rest</td></tr>
+        <tr><td>5 × 1 km</td><td>Longer threshold reps with 2 min rest</td></tr>
+        <tr><td>Pyramid</td><td>200 – 400 – 600 – 400 – 200 m, up and back down</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Or build your own</h2>
+    <p>If none of those is quite your session, make one: set a warm-up, choose how many reps, pick the length of the hard effort and the recovery &mdash; <strong>by time or by distance</strong> &mdash; and add a cool-down. Save it, and it&rsquo;s there whenever you want to run it again.</p>
+
+    <h2>It coaches you through every rep</h2>
+    <p>Once you start, you don&rsquo;t touch the phone. Vigor runs the session and tells you what&rsquo;s happening:</p>
+    <ul class="check">
+      <li><strong>A spoken cue and a buzz</strong> at every change &mdash; warm-up to first rep, hard to easy, last rep to cool-down &mdash; so you react without looking.</li>
+      <li><strong>It knows which rep you&rsquo;re on</strong> and how much time or distance is left in the current one.</li>
+      <li><strong>It works with the screen off,</strong> because the cues come from the same background service that records your GPS &mdash; phone in your pocket is fine.</li>
+      <li><strong>The whole session is a tracked run</strong> &mdash; route, distance, pace and splits saved to your history, so you can see each rep afterwards.</li>
+    </ul>
+
+    <h2>Pace targets that keep you honest</h2>
+    <p>You can also set a target pace &mdash; for a whole run, or just for the hard efforts of a workout. If you drift off it, Vigor says &ldquo;Speed up&rdquo; or &ldquo;Slow down.&rdquo; It waits until you&rsquo;ve been off pace for a bit and won&rsquo;t nag every few seconds, so a brief hill or a corner doesn&rsquo;t set it off &mdash; it&rsquo;s there to catch real drift, not to shout.</p>
+
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.atlaslittleapps.vigor">
+      <strong>Run your next speed session hands-free</strong>
+      <span>Interval workouts and pace targets in Vigor &mdash; free, no account.</span>
+      <span class="pill">Get it on Google Play &rarr;</span>
+    </a>
+
+    <div class="box">
+      <p><strong>New to speed work?</strong> Start with 30 / 30 sprints or the run/walk session once a week, on top of your easy runs &mdash; not every day. Intervals are demanding; one hard session a week is plenty to start, with easy running the rest of the time.</p>
+    </div>
+
+    <h2>Frequently asked</h2>
+    <details open>
+      <summary>Is the interval feature free, or a subscription?</summary>
+      <p>Interval workouts and pace targets are part of Vigor&rsquo;s Pro training tools, and while the app is new those are unlocked for everyone &mdash; so right now they&rsquo;re free, with no account and no subscription.</p>
+    </details>
+    <details>
+      <summary>Can I create my own custom intervals?</summary>
+      <p>Yes. Build a session from a warm-up, a number of reps, a hard effort and a recovery &mdash; set by time or by distance &mdash; and a cool-down, then save it to reuse. You can also just pick one of the built-in presets.</p>
+    </details>
+    <details>
+      <summary>Can intervals be by distance, like 400 m reps?</summary>
+      <p>Yes. Each part of a workout can be measured by time (say 30 seconds) or by distance (say 400 m), so track-style sessions like 4 × 400 m or 5 × 1 km work exactly as you&rsquo;d expect.</p>
+    </details>
+    <details>
+      <summary>Does it work on a track or treadmill?</summary>
+      <p>The spoken cues, rep counting and timing work anywhere. Distance-based reps and the route map rely on GPS, so on an outdoor track they&rsquo;re spot on; on a treadmill, time-based intervals are the way to go since there&rsquo;s no GPS distance indoors.</p>
+    </details>
+    <details>
+      <summary>Will it run with the screen off and over my music?</summary>
+      <p>Yes. The cues come from the GPS background service, so they fire with the screen off and the phone pocketed, and they play over music or a podcast rather than stopping it.</p>
+    </details>
+
+    <p style="margin-top:36px;"><a class="back" href="index.html">&larr; Back to Vigor</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap" style="max-width:1080px;">
+    <a href="index.html">Home</a>
+    <a href="free-5k-training-plan.html">5K plan</a>
+    <a href="heart-rate-strap-android-running-app.html">Heart-rate strap</a>
+    <a href="export-running-data-gpx-fit.html">Export data</a>
+    <a href="free-private-run-tracker.html">Private tracking</a>
+    <a href="samsung-gps-run-tracking-fix.html">GPS fix guide</a>
+    <a href="https://zak-ship-it-57.github.io/vigor-privacy/">Privacy</a>
+    <a href="https://zak-ship-it-57.github.io/vigor-privacy/terms.html">Terms</a>
+    <a href="mailto:atlaslittleapps@outlook.com">Contact</a>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A Free Interval Running App for Android That Counts Your Reps",
+  "description": "Run intervals and speed workouts on Android for free. Pick a preset or build your own, and get spoken cues on every rep plus pace targets that tell you to speed up or slow down.",
+  "image": "https://zak-ship-it-57.github.io/vigor-site/assets/feature.png",
+  "author": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "publisher": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "datePublished": "2026-12-03",
+  "mainEntityOfPage": "https://zak-ship-it-57.github.io/vigor-site/interval-running-workouts-android.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is the interval feature free, or a subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Interval workouts and pace targets are part of Vigor's Pro training tools, and while the app is new those are unlocked for everyone, so right now they are free with no account and no subscription." } },
+    { "@type": "Question", "name": "Can I create my own custom intervals?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Build a session from a warm-up, a number of reps, a hard effort and a recovery set by time or by distance, and a cool-down, then save it to reuse. You can also pick one of the built-in presets." } },
+    { "@type": "Question", "name": "Can intervals be by distance, like 400 m reps?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each part of a workout can be measured by time or by distance, so track-style sessions like 4 x 400 m or 5 x 1 km work exactly as expected." } },
+    { "@type": "Question", "name": "Does it work on a track or treadmill?", "acceptedAnswer": { "@type": "Answer", "text": "The spoken cues, rep counting and timing work anywhere. Distance-based reps and the route map rely on GPS, so on an outdoor track they are accurate; on a treadmill, time-based intervals are the way to go since there is no GPS distance indoors." } },
+    { "@type": "Question", "name": "Will it run with the screen off and over my music?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The cues come from the GPS background service, so they fire with the screen off and the phone pocketed, and they play over music or a podcast rather than stopping it." } }
+  ]
+}
+</script>
+</body>
+</html>
