@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Best Free Run Tracker That Keeps Your Data on Your Phone</title>
-<meta name="description" content="Most running apps send your routes to the cloud and need an account. Here's what to look for in a free, private run tracker for Android that keeps your data on your phone, with no sign-up and no ads.">
+<meta name="description" content="Most running apps send your routes to the cloud and need an account. Here's what to look for in a free, private run tracker for Android that keeps your data on your phone, with no account and no tracking.">
 <link rel="canonical" href="https://zak-ship-it-57.github.io/vigor-site/free-private-run-tracker.html">
 <meta name="theme-color" content="#4F46E5">
 <link rel="icon" href="assets/icon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Best Free Run Tracker That Keeps Your Data on Your Phone">
-<meta property="og:description" content="A free, private run, walk and bike tracker for Android: no account, no ads, and your routes stay on your phone unless you turn on encrypted sync.">
+<meta property="og:description" content="A free, private run, walk and bike tracker for Android: no account, no tracking, and your routes stay on your phone unless you turn on encrypted sync.">
 <meta property="og:image" content="https://zak-ship-it-57.github.io/vigor-site/assets/feature.png">
 <meta property="og:url" content="https://zak-ship-it-57.github.io/vigor-site/free-private-run-tracker.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,6 +69,15 @@
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 32px 0 50px; margin-top: 30px; }
   footer a { color: var(--muted); margin-right: 16px; text-decoration: none; }
   .back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .updated { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+  .tldr { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 18px 22px; margin: 0 0 28px; }
+  .tldr p { margin: 0; font-size: 17px; }
+  table.cmp { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 16px; }
+  table.cmp th, table.cmp td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.cmp thead th { font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--line); }
+  table.cmp td:first-child { color: var(--muted); font-weight: 600; }
+  @media (max-width: 560px) { table.cmp { font-size: 14.5px; } table.cmp th, table.cmp td { padding: 9px 8px; } }
 </style>
 </head>
 <body>
@@ -85,6 +94,11 @@
 
 <article>
   <div class="wrap">
+    <p class="updated">Updated December 2026 &middot; Atlas Little Apps</p>
+    <div class="tldr">
+      <p><strong>Short answer:</strong> A private run tracker records your GPS route on your phone, needs no account, and runs no background trackers that profile you or sell your data. <strong>Vigor</strong> is a free Android app built this way &mdash; your runs, routes and history stay on the device unless you switch on end-to-end encrypted sync.</p>
+    </div>
+
     <p class="lead">A running log is a map of your life: where you live, when you leave the house, the quiet roads you run alone, the route to work. Most popular trackers upload all of it to the cloud and tie it to an account. If you just want to see your distance, pace and route, there&rsquo;s a simpler, more private way to do it.</p>
 
     <h2>What &ldquo;private&rdquo; actually means for a run tracker</h2>
@@ -92,13 +106,13 @@
     <ul class="check">
       <li><strong>Your routes stay on your device.</strong> Location is used to measure your run, then saved on the phone &mdash; not streamed to a company&rsquo;s servers by default.</li>
       <li><strong>There&rsquo;s no account to create.</strong> No email, no social login, nothing linking your runs to a profile.</li>
-      <li><strong>There are no trackers or ad IDs.</strong> Nothing in the background profiling you or selling an audience.</li>
+      <li><strong>There is no background tracking.</strong> Nothing profiling you or selling an audience from your runs.</li>
       <li><strong>If it does sync, it&rsquo;s encrypted end to end</strong> &mdash; so even the sync server can&rsquo;t read your routes.</li>
       <li><strong>It works offline.</strong> A tracker that records fine in airplane mode isn&rsquo;t quietly phoning home.</li>
     </ul>
 
     <div class="box">
-      <p><strong>Quick way to check any app:</strong> open its Play Store listing and read the <em>Data safety</em> section. It has to declare what it collects and whether it&rsquo;s shared. &ldquo;No data collected&rdquo; is the gold standard for a tracker.</p>
+      <p><strong>Quick way to check any app:</strong> open its Play Store listing and read the <a href="https://support.google.com/googleplay/android-developer/answer/10787469" target="_blank" rel="noopener"><em>Data safety</em></a> section. Google requires every app to declare what it collects and whether it&rsquo;s shared. &ldquo;No data collected&rdquo; is the gold standard for a tracker.</p>
     </div>
 
     <h2>Switching from a cloud tracker like Strava?</h2>
@@ -110,11 +124,22 @@
     </ul>
     <p>You get the numbers that matter and keep ownership of the data behind them.</p>
 
+    <table class="cmp">
+      <thead><tr><th>&nbsp;</th><th>On-device tracker (Vigor)</th><th>Typical cloud tracker</th></tr></thead>
+      <tbody>
+        <tr><td>Account required</td><td>No</td><td>Usually yes</td></tr>
+        <tr><td>Where runs are stored</td><td>On your phone</td><td>The company&rsquo;s servers</td></tr>
+        <tr><td>Works fully offline</td><td>Yes</td><td>Often needs sign-in</td></tr>
+        <tr><td>Export your data (GPX/FIT)</td><td>Yes, anytime</td><td>Sometimes limited</td></tr>
+        <tr><td>Sync between devices</td><td>Optional, end-to-end encrypted</td><td>Always on, readable by the service</td></tr>
+      </tbody>
+    </table>
+
     <h2>How Vigor does it</h2>
     <p><strong>Vigor</strong> is a free run, walk and bike tracker for Android built around exactly this idea:</p>
     <ul class="check">
       <li><strong>Everything stays on your phone.</strong> Your activities, routes, notes and gear live in a database on the device. Nothing is uploaded unless you choose to.</li>
-      <li><strong>No account, no ads, no analytics.</strong> There&rsquo;s nothing to sign up for and nothing watching you back.</li>
+      <li><strong>No account, no tracking, no data collection.</strong> There&rsquo;s nothing to sign up for and nothing watching you back.</li>
       <li><strong>Optional encrypted sync.</strong> Want your runs on a second phone? Sync seals them with a key that never leaves your devices, so the relay only ever sees scrambled data.</li>
       <li><strong>Reliable GPS, even with the screen off,</strong> with checks that warn you when Android battery saving might interrupt a recording.</li>
       <li><strong>Free while Vigor is new</strong> &mdash; recording, maps, history and records cost nothing.</li>
@@ -129,7 +154,7 @@
     <h2>Frequently asked</h2>
     <details open>
       <summary>Is a free run tracker any good, or is it free for a reason?</summary>
-      <p>Both can be true, which is why the Data safety section matters. An app that declares &ldquo;no data collected,&rdquo; has no account and no ads isn&rsquo;t monetising your runs &mdash; it&rsquo;s simply a tracker. Vigor is free while it&rsquo;s new, with a paid Pro tier planned later for extras, not for the basics.</p>
+      <p>Both can be true, which is why the Data safety section matters. An app that declares &ldquo;no data collected,&rdquo; has no account and no tracking isn&rsquo;t monetising your runs &mdash; it&rsquo;s simply a tracker. Vigor is free while it&rsquo;s new, with a paid Pro tier planned later for extras, not for the basics.</p>
     </details>
     <details>
       <summary>Can I move my history to another app later?</summary>
@@ -169,12 +194,21 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "The Best Free Run Tracker That Keeps Your Data on Your Phone",
-  "description": "What to look for in a free, private run tracker for Android: routes that stay on your phone, no account, no ads, and optional end-to-end encrypted sync.",
+  "description": "What to look for in a free, private run tracker for Android: routes that stay on your phone, no account, no tracking, and optional end-to-end encrypted sync.",
   "image": "https://zak-ship-it-57.github.io/vigor-site/assets/feature.png",
-  "author": { "@type": "Organization", "name": "Atlas Little Apps" },
-  "publisher": { "@type": "Organization", "name": "Atlas Little Apps" },
+  "author": { "@type": "Organization", "name": "Atlas Little Apps", "url": "https://zak-ship-it-57.github.io/vigor-site/" },
+  "publisher": { "@type": "Organization", "name": "Atlas Little Apps", "url": "https://zak-ship-it-57.github.io/vigor-site/" },
   "datePublished": "2026-11-15",
-  "mainEntityOfPage": "https://zak-ship-it-57.github.io/vigor-site/free-private-run-tracker.html"
+  "dateModified": "2026-12-16",
+  "mainEntityOfPage": "https://zak-ship-it-57.github.io/vigor-site/free-private-run-tracker.html",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Vigor",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "HealthApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "sameAs": "https://play.google.com/store/apps/details?id=com.atlaslittleapps.vigor"
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -182,7 +216,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is a free run tracker any good, or is it free for a reason?", "acceptedAnswer": { "@type": "Answer", "text": "Check the Play Store Data safety section. An app that declares no data collected, has no account and no ads isn't monetising your runs. Vigor is free while it's new, with a paid Pro tier planned later for extras, not the basics." } },
+    { "@type": "Question", "name": "Is a free run tracker any good, or is it free for a reason?", "acceptedAnswer": { "@type": "Answer", "text": "Check the Play Store Data safety section. An app that declares no data collected, has no account and no tracking isn't monetising your runs. Vigor is free while it's new, with a paid Pro tier planned later for extras, not the basics." } },
     { "@type": "Question", "name": "Can I move my running history to another app later?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A tracker that respects your data lets you export activities as standard GPX or FIT files. Vigor does, so you can back them up or import them elsewhere." } },
     { "@type": "Question", "name": "If my runs stay on my phone, what happens if I lose it?", "acceptedAnswer": { "@type": "Answer", "text": "Keep a backup. Export your activities, or turn on Vigor's end-to-end encrypted sync to keep a copy on another phone that the server still can't read." } },
     { "@type": "Question", "name": "Does keeping data on-device mean no maps?", "acceptedAnswer": { "@type": "Answer", "text": "No. Vigor shows your route on a map and a heatmap of everywhere you've been. Your activities are just stored on the phone rather than uploaded by default." } }
